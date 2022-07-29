@@ -9,7 +9,7 @@ At the facility with the DMU, the Dolby engineer will convert your mix to EC9/EC
 The audio post facility then send the finished Printmaster onto the film lab, where 35mm prints are made.
 
 ### Part 2: At the film lab
-Having received the Printmaster from the audio post facility, the film lab can now make film prints using it. In the traditional days of film, the lab would make a sound negative, which would be later on married to the picture negative to eventually create the positive release prints, however today (nearly?) all 35mm release prints are made on a Cinevator, which does the sound and picture in a single pass.
+Having received the Printmaster from the audio post facility, the film lab can now make film prints using it. In the traditional days of film, the lab would make a sound negative, which would be later on married to the picture negative to eventually create the positive release prints, however today most 35mm release prints are made on a Cinevator, which does the sound and picture in a single pass.
 
 The Printmaster is loaded onto the computer connected to the [Dolby CA10](./Glossary-of-Terms#ca10). The CA10 is connected to the Cinevator (or in the traditional days, to a sound camera such as the Westrex 1231). The CA10 reads the EC9/EC11 encoded files from the Printmaster, and creates the [SR•D Blocks](./Glossary-of-Terms#srd-block) that the Cinevator then records onto the 35mm film.
 
