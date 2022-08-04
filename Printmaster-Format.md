@@ -9,7 +9,7 @@ The Printmaster contains several different files for each reel of the movie. Mov
 For each movie reel, the Printmaster contains:
 - **a `.SRD` file**
 
-    The `.SRD` file contains the [EC9](./Glossary-of-Terms#ec9)/[EC11](./Glossary-of-Terms#ec11) encoded [SR•D](./Glossary-of-Terms#srd) audio for the reel. It is not known if this file is a container/wrapper of the EC9/EC11 codec, or a raw file containing it. More information about this file format is available on the [[.SRD File]] page.
+    The `.SRD` file contains the [EC9](./Glossary-of-Terms#ec9)/[EC11](./Glossary-of-Terms#ec11) encoded [SR•D](./Glossary-of-Terms#srd) audio for the reel. It is not known if this file is a container/wrapper of the EC9/EC11 codec, or a raw file containing it. More information about this file format is available on the [[Printmaster Format: .SRD File]] page.
 
 - **a `.CAT` file**
 
@@ -19,11 +19,14 @@ For each movie reel, the Printmaster contains:
 
     The `.LOG` file contains a plaintext log of the run from the DMU that was used to create the audio from this reel. It will contain information such as the timestamp of creation, the number of blocks written, the username of the operator of the DMU, etc.
 
-- Optionally: a `.SVA file`
+- **Optionally: a `.SVA file`**
 
-    The `.SVA` file contains a digital encoding of the SR encoded two analog channels (LtRt) that will be recorded onto the film. SVA is Stereo Variable Area - the most common type of analog soundtrack on 35mm these days. The format of this file appears similar to the `.SRD file`, and more information about it can be found on the [[.SVA File]] page.
+    The `.SVA` file contains a digital encoding of the SR encoded two analog channels (LtRt) that will be recorded onto the film. SVA is Stereo Variable Area - the most common type of analog soundtrack on 35mm these days. The format of this file appears similar to the `.SRD file`, and more information about it can be found on the [[Printmaster Format: .SVA File]] page. This file is apparently optional. If this file is omitted, then the lab is instead sent the analogue track in another way (fullcoat mag film, digital WAV, etc.) and the lab is responsible for converting it to the 4:2 matrix and performing the SR encoding, before recording it on the film.
 
-    This file is apparently optional. If this file is omitted, then the lab is instead sent the analogue track in another way (fullcoat mag film, digital WAV, etc.) and the lab is responsible for converting it to the 4:2 matrix and performing the SR encoding, before recording it on the film.
+The Printmaster also contains a few other files:
+
+- **A `dsp-boot.bin` file** - Presumably this is a ROM file for a DSP - but for what? Maybe something in the CA10?
+- ...
 
 ## Example Printmaster
 An [example of the Printmaster files](/davidferguson/dolby-srd/tree/main/files) is included in the repo. This was created recently (2020) on a DMU.
