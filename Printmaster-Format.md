@@ -25,10 +25,24 @@ For each movie reel, the Printmaster contains:
 
 The Printmaster also contains a few other files:
 
-- **A `dsp-boot.bin` file** - Presumably this is a ROM file for a DSP - but for what? Maybe something in the CA10?
-- ...
+- **A `dsp-boot.bin` file** - Presumably this is a ROM file for a DSP - but for what? Maybe something in the CA10? This could be a file for the [Dynamic Loader](./Glossary-of-Terms#dynamic-loader), but it would seem unusual for this to not already be packaged into the `.SRD` files.
+
+- **A `dsp.ldc` file** - No clue what this is or what it's for, but the file contents start with the text `#define DSP_LDC_VERSION      "1.4.0.2"` before continuing with binary data.
+
+- **A `dyn.ldr` file** - No clue what this is!
+
+- **A `PROTECT.DMU` file** - Zero bytes, likely a lock file?
+
+- **A set of `sva_?.ehx` files** - These could be ["C2Prog Extended HEX Files, where C2Prog is a flash programming tool for TI C2000 and MSP430 MCUs." files](https://www.filedesc.com/en/file/ehx)?
+    - `sva_d1.ehx`
+    - `sva_d2.ehx`
+    - `sva_e3.ehx`
+    - `srd_d4.ehx`
+    - `srd_e5.ehx`
+
+- **A `?.MEP` file** - Where `?` is the project ID. This file contains metadata about the project, such as the `projectName`, the `encDolbyDigitalMode` (which can be EC11 - or presumably EC9) and `associatedReels`
 
 ## Example Printmaster
-An [example of the Printmaster files](/davidferguson/dolby-srd/tree/main/files) is included in the repo. This was created recently (2020) on a DMU.
+An [example of the Printmaster files](/davidferguson/dolby-srd/tree/main/files/printmaster) is included in the repo. This was created recently (2020) on a DMU.
 
 These files are a test tone - on the `.SRD` a 1kHz tone that is played on all 5 channels and a 80Hz tone on the subwoofer channel, and on the `.SVA` a SR-encoded 1kHz tone is played on both the left and right track.
