@@ -9,3 +9,4 @@
         1. [[Printmaster Format: .SVA File]]
     1. [[EC9/EC11 Format]]
     1. [[SR•D Physical Encoding Format]]
+1. [[SR•D Patents]]
