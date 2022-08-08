@@ -1,6 +1,7 @@
 ## Current Status
 
 ## Questions
+- What is the difference between EC9 and EC11? What new features did it bring? In what ways are they different?
 
 ## Repo To Do
 - Complete this [[Current Work/Status]] page
