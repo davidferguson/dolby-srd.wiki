@@ -6,6 +6,7 @@
 ## Repo To Do
 - Complete this [[Current Work/Status]] page
 - Complete [[SR•D Physical Encoding Format]] page
+- Complete [[SR•D Patents]] page with descriptions of each patent
 - Create [[SR•D Format Overview]] page
 - Create pages about how the SR•D decoders work
 - Upload Printmaster file
