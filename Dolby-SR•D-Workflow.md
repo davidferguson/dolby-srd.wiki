@@ -1,4 +1,4 @@
-So you're making the latest film, and you want to have it released and shown on 35mm film, with a [Dolby SR•D](https://github.com/davidferguson/dolby-srd/wiki/Glossary-of-Terms#srd) soundtrack. How does that all happen?
+So you're making the latest film, and you want to have it released and shown on 35mm film, with a [Dolby SR•D](./Glossary-of-Terms#srd) soundtrack. How does that all happen?
 
 
 ### Part 1: At the audio post house
