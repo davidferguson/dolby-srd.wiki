@@ -1,5 +1,52 @@
-The physical encoding of [SR•D](./Glossary-of-Terms#srd) onto 35mm film is in the form of SR•D Blocks. These are digital optical codes that are placed between the sprocket holes of the film on the side that is also used for analog audio. Each block is made of up 76x76 [fixels](./Glossary-of-Terms#fixel), and have the Dolby "double D" logo in the middle.
+The physical encoding of [SR•D](./Glossary-of-Terms#srd) onto 35mm film is in the form of [SR•D Blocks](./Glossary-of-Terms#srd-block). These are digital optical codes that are placed between the sprocket holes of the film on the side that is also used for analog audio. Each block is made of up 76x76 [fixels](./Glossary-of-Terms#fixel), and have the Dolby "double D" logo in the middle.
 
 | 35mm Film Showing Dolby SR•D Blocks  | Close Up View of SR•D Block |
 | ------------- | ------------- |
-| <img src="https://user-images.githubusercontent.com/13520342/183054833-86707e9d-68ee-40e7-bffe-3bd290158abb.png" alt="35mm Film Showing Dolby Digital Blocks" width="400">  |  <img src="https://user-images.githubusercontent.com/13520342/183057547-7b14d03d-1df9-4594-815c-f0847f428832.jpg" alt="35mm Film Showing Dolby Digital Blocks" width="400">  |
+| <img src="https://github.com/davidferguson/dolby-srd/assets/13520342/6335c057-5c8d-4d50-a5d0-10e97a5577e5" alt="35mm Film Showing Dolby Digital Blocks" width="400">  |  <img src="https://user-images.githubusercontent.com/13520342/183057547-7b14d03d-1df9-4594-815c-f0847f428832.jpg" alt="35mm Film Showing Dolby Digital Blocks" width="400">  |
+
+## Orientation
+When reading SR•D Blocks, you want to hold the film so that the image is the correct way up, but flipped horizontally. The soundtrack should be on the right hand side. See the Dolby Digital trailer image above for an example - the image is horizontally flipped and soundtrack is on the right hand side.
+
+## Encoding
+
+### Bit encoding
+A black fixel is a 0 (false), and a white fixel is a 1 (true).
+
+### Byte encoding
+To form a byte, fixels are arranged into 2x4 groups (2 fixels wide, 4 fixels high). The bits are ordered top to bottom, left to right, so the top leftmost fixel is bit 0, the one below that is 1, and so on with the top rightmost being 5, and the bottom rightmost being 7.
+
+The image below shows a section of a SR•D block, showing the bit-ordering of 10 bytes. Each byte is a different color (after the first 6 the color repeats), and the bit-ordering of each byte is annotated.
+
+| Fixel bit ordering |
+| ------------- |
+| <img src="https://github.com/davidferguson/dolby-srd/assets/13520342/ff7b85f8-c0a8-4b1c-b7f4-269a0daab50a" alt="35mm Film Showing Dolby Digital Blocks" width="400"> |
+
+Bytes are also interleaved, so each pair of bytes is swapped horizontally. This can be seen in the above image - the bytes should be read from left to right in the following order: ![](https://placehold.co/1x1/f00/f00) red, ![](https://placehold.co/1x1/0f0/0f0) green, ![](https://placehold.co/1x1/33f/33f) blue, ![](https://placehold.co/1x1/ff0/ff0) yellow, ![](https://placehold.co/1x1/0ff/0ff) cyan, ![](https://placehold.co/1x1/f0f/f0f) magenta (and then red, green, blue, yellow again).
+
+
+## Error correction
+
+The error correction used in SR•D blocks is a [concatenated code](./Glossary-of-Terms#concatenated-code), where both the inner and outer codes are Reed Solomon. However it is not a pure concatenated code, as the some bits of the block are only protected by one of the Reed Solomon codes, whilst others are protected by both. To quote an engineer from Dolby:
+
+> There are some other subtleties in our EDC system in which some of the bits are only protected by one of the R-S layers, but I would have to go back to the code to tell you which ones.
+
+
+## Data placement
+
+Each SR•D block is 76x76 fixels, leading to 5776 bits, and 722 bytes of data per block.
+
+### Unused fixels
+
+The markers in the corners of each SR•D block are cross-multiplied barker codes, and are used for the decoder to easily find the corners of each block from the analogue video stream. They do not contain any data, so can be discarded. Each block is 8x8 fixels (so 8 bytes), and therefore 32 bytes can be ignored.
+
+The Dolby logo in the middle can also be ignored. When Dolby were doing their initial tests for Dolby Digital, they gave select theatres a strip of blank film, to be added between trailers and the main feature. They then collected this back, and analysed it to determine where the least print wear was, to find the best location for digital data. They found that between the sprockets was the best place, however there was a bit of wear exactly in the middle of each area, so that shouldn't be used for storing data. Presumably someone then thought that if that area wasn't for actual data, it could be used for the Dolby logo instead. The Dolby logo is 12x12 fixels (18 bytes) and can also be ignored.
+
+This results in 672 (722 - 32 - 18) bytes containing usable data.
+
+### Data streams
+
+The Dolby Digital patent mentions that the system contains three data streams, so all of these must be contained in the blocks:
+
+1. The 6 channels of audio (x5 20kHz, and x1 125hz subwoofer)
+2. A 2400 bps data channel
+3. A 9600 bps data channel
