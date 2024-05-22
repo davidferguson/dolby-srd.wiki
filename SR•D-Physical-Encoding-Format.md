@@ -13,7 +13,7 @@ When reading SR•D Blocks, you want to hold the film so that the image is the c
 A black fixel is a 0 (false), and a white fixel is a 1 (true).
 
 ### Byte encoding
-To form a byte, fixels are arranged into 2x4 groups (2 fixels wide, 4 fixels high). The bits are ordered top to bottom, left to right, so the top leftmost fixel is bit 0, the one below that is 1, and so on with the top rightmost being 5, and the bottom rightmost being 7.
+To form a byte, fixels are arranged into 2x4 groups (2 fixels wide, 4 fixels high). The bits are ordered top to bottom, left to right, so the top leftmost fixel is bit 0, the one below that is 1, and so on with the top rightmost being 5, and the bottom rightmost being 7 - with bit 0 being the least significant bit, and bit 7 being the most significant bit.
 
 The image below shows a section of a SR•D block, showing the bit-ordering of 10 bytes. Each byte is a different color (after the first 6 the color repeats), and the bit-ordering of each byte is annotated.
 
@@ -50,3 +50,45 @@ The Dolby Digital patent mentions that the system contains three data streams, s
 1. The 6 channels of audio (x5 20kHz, and x1 125hz subwoofer)
 2. A 2400 bps data channel
 3. A 9600 bps data channel
+
+#### 6 channel audio data
+
+TODO. It is not yet known how or where this data is stored.
+
+#### 2400 bps data channel
+
+The 2400 bps data channel is likely (but not confirmed to be) the timing/synchronisation information used by Dolby ScreenTalk. 
+
+The Dolby technical paper [Synchronization of External Equipment to the DA10/DA20/CP500](/davidferguson/dolby-srd/files/9694317/Interface_Del.pdf) describes that on the output of the RS232 serial, there is a 24 bit word containing the SR•D block number, and the reel number.
+
+If the 2400 bps number from the patent is accurate to the final system, then the bits per block would be 2400/(24*4)=25, which is enough for this 24 bit word, plus a parity bit.
+
+#### 9600 bps data channel
+
+The 9600 bps data channel is likely the contents of the [bogus blocks](./Glossary-of-Terms#bogus-blocks) that form the Splice Cache and Dynamic Loader.
+
+We know that 3 of every 128 blocks are bogus blocks. With 96 blocks per second, this means there are 2.25 bogus blocks a second. With 672 bytes = 5376 bits per block, this means there is an absolute maximum of 12096 bits per second from the bogus blocks, however some of that will be for the two layers of the Reed Solomon concatenated code. Without knowing the level of error correction we cannot know for sure how much usable data from the bogus blocks there is, but 9600 bits from 12096 sounds plausible.
+
+As described below, you can identify bogus blocks from regular blocks by checking for the presence of the `DOLBY SR*D` ASCII text in the block.
+
+### ASCII text
+
+Non-bogus blocks contain the ASCII string `DOLBY SR*D` in their block. This is contained at block positions (28,11) to (37,11), and can be seen in the image below:
+
+| SR•D Block with the ASCII positions highlighted and decoded  | Close up of decoded ASCII data |
+| ------------- | ------------- |
+| <img src="https://github.com/davidferguson/dolby-srd/assets/13520342/887a9226-800c-4751-8fe7-3458e27c2813" alt="Dolby Digital block, with bytes 28,11 to 37,11 highlighted and decoded" width="400">  |  <img src="https://github.com/davidferguson/dolby-srd/assets/13520342/9c4888d3-aa1b-4437-a274-7f1586aee3eb" alt="Close up of decoded ASCII data" width="400">  |
+
+Decoding this ASCII, we get:
+- Byte 0 = 0b01001111 = 79 = `O`
+- Byte 1 = 0b01000100 = 68 = `D`
+- Byte 2 = 0b01000010 = 66 = `B`
+- Byte 3 = 0b01001100 = 76 = `L`
+- Byte 4 = 0b00100000 = 32 = ` `
+- Byte 5 = 0b01011001 = 89 = `Y`
+- Byte 6 = 0b01010010 = 82 = `R`
+- Byte 7 = 0b01010011 = 83 = `S`
+- Byte 8 = 0b01000100 = 68 = `D`
+- Byte 9 = 0b00101010 = 42 = `*`
+
+And finally interleaving the bytes by swapping every pair, leaves us with the order: 1, 0, 3, 2, 5, 4, 7, 6, 9, 8: and the final ASCII text: `DOLBY SR*D`
