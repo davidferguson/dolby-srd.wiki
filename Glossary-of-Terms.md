@@ -8,9 +8,7 @@
 - [DA20](#da20)
 - [DMU](#dmu)
 - [Dynamic Loader](#dynamic-loader)
-- [EA10](#ea10)
-- [EC9](#ec9)
-- [EC11](#ec11)
+- [EC](#ec)
 - [Error Rate](#error-rate)
 - [SR•D Block](#srd-block)
 - [Fixel](#fixel)
@@ -48,19 +46,21 @@ Dolby _Digital Adapter_ 20 - the `20` being the upgrade from the [DA10](#da10). 
 _Dolby Mastering Unit_. Used to encode analogue or digital audio into a Dolby [Printmaster](#printmaster). This likely replaced the earlier [EA10](#ea10). These are loaned from Dolby to mixing studios/audio post houses so that once a film audio has been finalised, it can be converted into the [SR•D](#srd) format on a Dolby [Printmaster](#printmaster). The DMU consists of a rack mount unit, as well as a remote control panel.
 
 ### Dynamic Loader
-The [DA10](#da10) (and probably the [DA20](#da20)?) has the ability to perform updates by reading data from [bogus blocks](#bogus blocks) in 35mm films. Once loaded from the film the DA10 would revert to analog whilst the update was performed, which was unpopular with cinema owners and distributors, meaning that only one update ever happened (I think?).
+The [DA10](#da10) (and probably the [DA20](#da20) and CP650?) has the ability to perform updates to the [EC](#ec) by reading data from [bogus blocks](#bogus blocks) in 35mm films. Once loaded from the film the DA10 would revert to analog whilst the update was performed, which was unpopular with cinema owners and distributors, meaning that only one update ever happened (I think? Or it could be that the DA10s were recalled, and then more updates were performed).
 
 ### EA10
 Dolby _Encoder Adapter_ 10 - the `10` being 1s and 0s designating it a digital device.. The original device to encode analogue audio (probably from a mag dubber/follower in the early 90s) into a Dolby [Printmaster](#printmaster). Not much is known about this device - it is possible it was only used in the very early days of SR•D. The more modern [DMU](#dmu) performs this same action - see this entry for more information.
 
-### EC9
-The Dolby-internal name for the codec used in [SR•D](#srd). This codec is the pre-cursor of what became [AC-3](#ac3), but is not compatible with it. This was updated to [EC11](#ec11), presumably using the [Dynamic Loader](#dynamic-loader)
+## EC
 
-### EC11
-The Dolby-internal name for the updated version of codec used in [SR•D](#srd). This codec is the pre-cursor of what became [AC-3](#ac3), but is not compatible with it. This was updated from [EC9](#ec11), presumably using the [Dynamic Loader](#dynamic-loader)
+Engineering Code. The Dolby-internal name for the version of the codec used in [SR•D](#srd). This codec is the pre-cursor of what became [AC-3](#ac3), but is not compatible with it. Updates were performed using the [Dynamic Loader](#dynamic-loader). Three versions are known about:
+
+- EC9
+- EC11
+- EC14: Possibly having the ability to automatically enable the Dolby Digital Surround EX decoding.
 
 ### Error Rate
-The process of decoding [SR•D](#srd) involves error correction. The DA20 and CP500 display the "error rate" as a number between `0.0` and `7`, where any higher than 7 the audio cannot be recovered.
+The process of decoding [SR•D](#srd) involves error correction. The DA20 and CP500 display the "error rate" as a number between `0.0` and `7`, where any higher than 7 the audio cannot be recovered. The DA10 displays the "error rate" behind the front cover using an array of LEDs.
 
 ### SR•D Block
 The physical encoding of [SR•D](#srd) onto the 35mm film. Blocks are placed between the sprocket holes of the film on the side that is also used for analog audio. The blocks are made of up 76x76 [fixels](#fixel), and have the Dolby "double D" logo in the middle.
