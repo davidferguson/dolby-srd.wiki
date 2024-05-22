@@ -3,7 +3,7 @@
 1. [[Current Work/Status]]
 1. [[Glossary of Terms]]
 1. [[Dolby SR•D Workflow]]
-1. [[SR•D Format Overview]]
+1. SR•D Format Descriptions
     1. [[Printmaster Format]]
         1. [[Printmaster Format: .SRD File]]
         1. [[Printmaster Format: .SVA File]]
