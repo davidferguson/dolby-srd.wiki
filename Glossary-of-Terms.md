@@ -25,7 +25,7 @@
 The _Advanced Television Systems Committee_ published standard for [AC-3](#ac-3).
 
 ### Bogus Blocks
-3 of every 128 [SR•D blocks](#srd-block) are not used for the [EC9](#ec9)/[EC11](#ec11) audio, and are instead a data channel for the [splice cache](#splice-cache) and [dynamic loader](#dynamic-loader).
+3 of every 128 [SR•D blocks](#srd-block) are not used for the [EC9/EC11](#ec) audio, and are instead a data channel for the [splice cache](#splice-cache) and [dynamic loader](#dynamic-loader).
 
 ### CA10
 Dolby _Camera Adapter_ 10 - the `10` being 1s and 0s designating it a digital device. Used by film labs, it takes the [Printmaster](#printmaster) and converts it to the SR•D [SR•D blocks](#srd-block) to be recorded onto the film.
