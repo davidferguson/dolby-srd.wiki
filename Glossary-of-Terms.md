@@ -21,6 +21,8 @@
 
 ### AC-3
 
+A backronym for Audio Codec 3, Advanced Codec 3, or Acoustic Coder 3; AC-3 is the codec developed by Dolby to hold up to six discrete channels of sound. It is formalised in the standard [ATSC A/52](https://www.atsc.org/atsc-documents/a522012-digital-audio-compression-ac-3-e-ac-3-standard-12172012/).
+
 ### ATSC A/52
 The _Advanced Television Systems Committee_ published standard for [AC-3](#ac-3).
 
@@ -46,12 +48,12 @@ Dolby _Digital Adapter_ 20 - the `20` being the upgrade from the [DA10](#da10). 
 _Dolby Mastering Unit_. Used to encode analogue or digital audio into a Dolby [Printmaster](#printmaster). This likely replaced the earlier [EA10](#ea10). These are loaned from Dolby to mixing studios/audio post houses so that once a film audio has been finalised, it can be converted into the [SR•D](#srd) format on a Dolby [Printmaster](#printmaster). The DMU consists of a rack mount unit, as well as a remote control panel.
 
 ### Dynamic Loader
-The [DA10](#da10) (and probably the [DA20](#da20) and CP650?) has the ability to perform updates to the [EC](#ec) by reading data from [bogus blocks](#bogus blocks) in 35mm films. Once loaded from the film the DA10 would revert to analog whilst the update was performed, which was unpopular with cinema owners and distributors, meaning that only one update ever happened (I think? Or it could be that the DA10s were recalled, and then more updates were performed).
+The [DA10](#da10) (and probably the [DA20](#da20) and CP650?) has the ability to perform updates to the [EC](#ec) by reading data from [bogus blocks](#bogus-blocks) in 35mm films. Once loaded from the film the DA10 would revert to analog whilst the update was performed, which was unpopular with cinema owners and distributors, meaning that only one update ever happened (I think? Or it could be that the DA10s were recalled, and then more updates were performed).
 
 ### EA10
 Dolby _Encoder Adapter_ 10 - the `10` being 1s and 0s designating it a digital device.. The original device to encode analogue audio (probably from a mag dubber/follower in the early 90s) into a Dolby [Printmaster](#printmaster). Not much is known about this device - it is possible it was only used in the very early days of SR•D. The more modern [DMU](#dmu) performs this same action - see this entry for more information.
 
-## EC
+### EC
 
 Engineering Code. The Dolby-internal name for the version of the codec used in [SR•D](#srd). This codec is the pre-cursor of what became [AC-3](#ac3), but is not compatible with it. Updates were performed using the [Dynamic Loader](#dynamic-loader). Three versions are known about:
 
