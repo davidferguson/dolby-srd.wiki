@@ -60,7 +60,7 @@ The Dolby technical paper [Synchronization of External Equipment to the DA10/DA2
 
 If the 2400 bps number from the patent is accurate to the final system, then the bits per block would be 2400/(24*4)=25, which is enough for this 24 bit word, plus a parity bit.
 
-Data placement and encoding information about this channel is described below in the (Reel and block number)[#reel-and-block-number] data placement section.
+Data placement and encoding information about this channel is described below in the [Reel and block number](#reel-and-block-number) data placement section.
 
 #### 9600 bps data channel
 
