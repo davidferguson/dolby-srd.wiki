@@ -63,7 +63,26 @@ Engineering Code. The Dolby-internal name for the version of the codec used in [
 - EC14: Possibly having the ability to automatically enable the Dolby Digital Surround EX decoding.
 
 ### Error Rate
-The process of decoding [SR•D](#srd) involves error correction. The DA20 and CP500 display the "error rate" as a number between `0.0` and `7`, where any higher than 7 the audio cannot be recovered. The DA10 displays the "error rate" behind the front cover using an array of LEDs.
+The process of decoding [SR•D](#srd) involves error correction. The DA10 displays the "error rate" behind the front cover using an array of 8 LEDs, while The DA20 and CP500 display this same value as a number between `0` and `7`.
+
+The numbers map to:
+- `0`: 1 in 31250
+- `0.`: 1 in 17857
+- `1`: 1 in 10000
+- `1.`: 1 in 5555
+- `2`: 1 in 3125
+- `2.`: 1 in 1785
+- `3`: 1 in 1000
+- `3.`: 1 in 555
+- `4`: 1 in 132 (this is probably a typo in the manual, and should probably be 312)
+- `4.`: 1 in 178
+- `5`: 1 in 100
+- `5.`: 1 in 55
+- `6`: 1 in 31
+- `6.`: 1 in 18
+- `7`: 1 in 10
+
+All of these "error rates" are correctable, meaning the audio will be reproduced as perfectly as if there were no errors. Any more than 1 in 10 errors will cause the audio to not be correctable. On the DA10 this is displayed as all 8 LEDs lit, and on the DA20/CP500 this is displayed as a "-" on the segment display.
 
 ### SR•D Block
 The physical encoding of [SR•D](#srd) onto the 35mm film. Blocks are placed between the sprocket holes of the film on the side that is also used for analog audio. The blocks are made of up 76x76 [fixels](#fixel), and have the Dolby "double D" logo in the middle.
