@@ -22,6 +22,6 @@ Additionally, the DA10 and DA20 decoders are capable of outputting at least part
 
 The CP650 is capable of decoding the surround channels directly and can output them in analog via an option card.
 
-## Other hardware
+## Other hardware
 
 - The [[CA10]] was a 4U rackmount unit that would take the encoded file from an Encoder, and record that onto 35mm sound negative film using a special LED matrix and Westrex sound camera.
