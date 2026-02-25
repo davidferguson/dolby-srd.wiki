@@ -9,7 +9,7 @@ The Printmaster contains several different files for each reel of the movie. Mov
 For each movie reel, the Printmaster contains:
 - **a `.SRD` file**
 
-    The `.SRD` file contains the [EC9](./Glossary-of-Terms#ec9)/[EC11](./Glossary-of-Terms#ec11) encoded [SR•D](./Glossary-of-Terms#srd) audio for the reel. It is not known if this file is a container/wrapper of the EC9/EC11 codec, or a raw file containing it. More information about this file format is available on the [[Printmaster Format: .SRD File]] page.
+    The `.SRD` file contains the [EC9](./Glossary-of-Terms#ec9)/[EC11](./Glossary-of-Terms#ec11) encoded [SR•D](./Glossary-of-Terms#srd) audio for the reel, in the [AC-3](./Glossary-of-Terms#ac3) codec. It is not known if this file is a container/wrapper of the EC9/EC11 codec, or a raw file containing it. More information about this file format is available on the [[Printmaster Format: .SRD File]] page.
 
 - **a `.CAT` file**
 
@@ -21,7 +21,7 @@ For each movie reel, the Printmaster contains:
 
 - **Optionally: a `.SVA file`**
 
-    The `.SVA` file contains a digital encoding of the SR encoded two analog channels (LtRt) that will be recorded onto the film. SVA is Stereo Variable Area - the most common type of analog soundtrack on 35mm these days. The format of this file appears similar to the `.SRD file`, and more information about it can be found on the [[Printmaster Format: .SVA File]] page. This file is apparently optional. If this file is omitted, then the lab is instead sent the analogue track in another way (fullcoat mag film, digital WAV, etc.) and the lab is responsible for converting it to the 4:2 matrix and performing the SR encoding, before recording it on the film.
+    The `.SVA` file contains a digital encoding of the SR encoded two analog channels (LtRt) that will be recorded onto the film, in the [AC-2](./Glossary-of-Terms#ac2) codec. SVA is Stereo Variable Area - the most common type of analog soundtrack on 35mm these days. The format of this file appears similar to the `.SRD file`, and more information about it can be found on the [[Printmaster Format: .SVA File]] page. This file is apparently optional. If this file is omitted, then the lab is instead sent the analogue track in another way (fullcoat mag film, digital WAV, etc.) and the lab is responsible for converting it to the 4:2 matrix and performing the SR encoding, before recording it on the film.
 
 The Printmaster also contains a few other files:
 
@@ -43,17 +43,12 @@ The Printmaster also contains a few other files:
 
 - **`srd_e5.ehx` and `srd_d4.ehx` files**
 
-    The programs that run the AC3 decoder DSP cards in the [CA10](./Glossary-of-Terms#ca10), for the [SR•D](./Glossary-of-Terms#srd) monitoring. The CA10 will automatically update its coders if the version on the MO disk is different to that currently resident. It will also reboot as a matter of course if the disk is old.
+    The programs that run the [AC-3](./Glossary-of-Terms#ac3) decoder DSP cards in the [CA10](./Glossary-of-Terms#ca10), for the [SR•D](./Glossary-of-Terms#srd) monitoring. The CA10 will automatically update its coders if the version on the MO disk is different to that currently resident. It will also reboot as a matter of course if the disk is old.
 
 - **`sva_e3.ehx`, `sva_d2.ehx` and `sva_d1.ehx` files**
 
-    The programs that run the AC2 decoder DSP cards in the [CA10](./Glossary-of-Terms#ca10) for the [SVA](./Glossary-of-Terms#sva) monitoring. The CA10 will automatically update its coders if the version on the MO disk is different to that currently resident. It will also reboot as a matter of course if the disk is old.
+    The programs that run the [AC-2](./Glossary-of-Terms#ac2) decoder DSP cards in the [CA10](./Glossary-of-Terms#ca10) for the [SVA](./Glossary-of-Terms#sva) monitoring. The CA10 will automatically update its coders if the version on the MO disk is different to that currently resident. It will also reboot as a matter of course if the disk is old.
 
 - **A `?.MEP` file** - Where `?` is the project ID.
 
     This file contains metadata about the project, such as the `projectName`, the `encDolbyDigitalMode` (which can be EC11 - or presumably EC9) and `associatedReels`
-
-## Example Printmaster
-An [example of the Printmaster files](/davidferguson/dolby-srd/tree/main/files/printmaster) is included in the repo. This was created recently (2020) on a DMU.
-
-These files are a test tone - on the `.SRD` a 1kHz tone that is played on all 5 channels and a 80Hz tone on the subwoofer channel, and on the `.SVA` a SR-encoded 1kHz tone is played on both the left and right track.
