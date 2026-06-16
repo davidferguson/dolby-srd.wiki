@@ -3,7 +3,18 @@ As explained in the [[Printmaster Format]], one of the files contained on the [P
 An [example `.SRD` file](davidferguson/dolby-srd/tree/main/files/printmaster/tonefile.srd) is provided in this repo. This was created recently (2020) on a DMU, and is of a 1kHz tone that is played on all 5 channels and a 80Hz tone on the subwoofer channel. There may also be a section of silence at the start and end of the audio.
 
 ## Frame Structure
-When viewed in a hex editor, a clear frame structure is visible. Frames are 512 bytes long, begin with the byte sequence `0x372B3869`, and end with the sequence `0x00000331`. In the `tonefile.srd` example file, there are 18,750 frames total.
+When viewed in a hex editor, a clear frame structure is visible. Frames are 512 bytes long, and contain the following data:
 
-## Frame Contents
-Each frame includes the ASCII text `DOLBY SR*D` towards the end of each frame (at byte offset 484 of each frame).
+> Bytes 0-3: Sync Word - `0x372B3869`\
+> Bytes 4-41: Padding Bytes - `0x00`\
+> Bytes 42-45: `0x4499FB0B`\
+> Bytes 46-477: Data which changes from frame to frame\
+> Bytes 478-480: Reel/Block Number - ordered middle byte, upper byte, lower byte\
+> Bytes 481-483: Padding Bytes - `0x00`\
+> Bytes 484-493: `DOLBY SR*D` ASCII\
+> Bytes 494-511: Dolby "Double D" Logo, interleaved from its appearance on the film blocks
+
+##
+
+When the "padding" bytes are removed, each printmaster frame contains 471 bytes of data. In the `tonefile.srd` example file, there are 18,750 frames total.\
+Since `.SRD` files contain audio blocks only, and not bogus blocks, the file runs at a rate of 93.75 frames/blocks per second. Not all of the blocks in the file are valid - valid blocks can be determined by a valid reel/block number and the presence of the `0x4499FB0B` word starting at byte 42.
