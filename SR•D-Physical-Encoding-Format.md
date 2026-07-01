@@ -26,9 +26,21 @@ Bytes are also interleaved, so each pair of bytes is swapped horizontally. This 
 
 ## Error correction
 
-The error correction used in SR•D blocks is a [concatenated code](./Glossary-of-Terms#concatenated-code), where both the inner and outer codes are Reed Solomon. However it is not a pure concatenated code, as the some bits of the block are only protected by one of the Reed Solomon codes, whilst others are protected by both. To quote an engineer from Dolby:
-
-> There are some other subtleties in our EDC system in which some of the bits are only protected by one of the R-S layers, but I would have to go back to the code to tell you which ones.
+The error correction used in SR•D blocks is a [concatenated code](./Glossary-of-Terms#concatenated-code), where both the inner and outer codes are Reed Solomon. During decoding, the outer code is decoded first. The four 8x8 alignment patterns in the corners of the block are not protected by either code. This leaves 690 bytes protected by the first code. (In hardware, 8 message blocks of 87 bytes are run through the ECC IC for a total of 696 bytes, however 6 of the bytes are always zero and do not come from the film block). The image below shows the outer ECC encoding on the film block. Red bytes are ones which are not protected by the outer code, blue bytes are check bytes, and the remainder of the bytes are the actual protected "message".
+<br>
+<br>
+<img width="608" height="608" alt="outer_code" src="https://github.com/user-attachments/assets/a8c6a53e-a5d5-47e4-ae78-2e5376c235b2" />
+<br>
+<br>
+<br>
+The inner code protects the resulting 530 message bytes from the outer code. Similarly to the first code, 3 message blocks of 177 bytes are passed in to the hardware, for a total of 531 bytes, but one of these bytes is always zero. The image below shows the inner ECC encoding on the film. The color coding is the same as above.
+<br>
+<br>
+<img width="608" height="608" alt="inner_code" src="https://github.com/user-attachments/assets/ebbd00da-6d0a-48c5-a5a0-bda8bbb78c22" />
+<br>
+<br>
+<br>
+After both layers of error correction have been processed, the decoder deinterleaves the data from the film block back into the frame format used in the Printmaster .SRD file.
 
 ## Unused fixels
 
