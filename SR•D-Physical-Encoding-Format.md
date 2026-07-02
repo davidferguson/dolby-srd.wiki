@@ -26,7 +26,17 @@ Bytes are also interleaved, so each pair of bytes is swapped horizontally. This 
 
 ## Error correction
 
-The error correction used in SR•D blocks is a [concatenated code](./Glossary-of-Terms#concatenated-code), where both the inner and outer codes are Reed Solomon. During decoding, the outer code is decoded first. The four 8x8 alignment patterns in the corners of the block are not protected by either code. This leaves 690 bytes protected by the first code. (In hardware, 8 message blocks of 87 bytes are run through the ECC IC for a total of 696 bytes, however 6 of the bytes are always zero and do not come from the film block). The image below shows the outer ECC encoding on the film block. Red bytes are ones which are not protected by the outer code, blue bytes are check bytes, and the remainder of the bytes are the actual protected "message".
+The error correction used in SR•D blocks is a [concatenated code](./Glossary-of-Terms#concatenated-code), where both the inner and outer codes are Reed Solomon.
+<br>
+
+The properties of the Reed-Solomon code used are as follows:
+
+* Defined over the finite field GF(2^8)
+* Primitive polynomial: x^8 + x^7 + x^2 + x + 1
+* First consecutive root: 120
+* Generator root gap: 1
+<br>
+During decoding, the outer code is decoded first. The four 8x8 alignment patterns in the corners of the block are not protected by either code. This leaves 690 bytes protected by the first code. (In hardware, 8 message blocks of 87 bytes are run through the ECC IC for a total of 696 bytes, however 6 of the bytes are always zero and do not come from the film block). The image below shows the outer ECC encoding on the film block. Red bytes are ones which are not protected by the outer code, blue bytes are check bytes, and the remainder of the bytes are the actual protected "message".
 <br>
 <br>
 <img width="608" height="608" alt="outer_code" src="https://github.com/user-attachments/assets/a8c6a53e-a5d5-47e4-ae78-2e5376c235b2" />
