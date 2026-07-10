@@ -13,7 +13,7 @@ Additionally, this card handles the serial port output, and the software update 
 ## DSP56002
 On system boot, the Motorola DSP56002 executes the program stored in its internal bootstrap ROM. The bootstrap program loads a 512, 24-bit word user program starting at address $C000 in the byte-wide external program ROM. Each word is assembled from three bytes in the ROM, ordered little endian. On the System Services Card, some logic maps $C000 to $4000. 
 
-This initial user [boot program](https://github.com/Cloosemore1/dolby-cat673A-program/blob/main/673a_boot.dis) performs a checksum on the contents of the entire program ROM, then loads the [Second Stage Loader program](https://github.com/Cloosemore1/dolby-cat673A-program/blob/main/673a_second_stage_loader.dis).
+This initial user boot program performs a checksum on the contents of the entire program ROM, then loads the Second Stage Loader program.
 
 ## AHA4011B
 The AHA4011B performs error detection/correction. The DSP56002 drives the chip control lines, and the input data stream is loaded from the DSP external RAM.
@@ -38,38 +38,3 @@ The second layer of error correction is performed on 3 message blocks totaling 5
 * Block Length - 177
 * Control Byte - 0x2C
 
-The following is a snippet of the assembly ["FRED runtime program"](https://github.com/Cloosemore1/dolby-cat673A-program/blob/main/673a_fred_runtime.dis) that runs on the DSP56002 and controls the error correction process:
-```
-//Film Block Error Correction Subroutine @ $0200
-$0200: CLR      A 
-$0201: MOVE     A,X:(R3)
-$0202: BCLR     #3,X:<<$FFE4        //Reset AHA4011B and begin initialization for first layer of ECC
-$0203: MOVEP    #D30000,Y:<<$FFE0   //Set Erasure Multiplier
-$0205: MOVEP    #940000,Y:<<$FFE0   //Set Error Threshold
-$0207: MOVEP    #940000,Y:<<$FFE0   //Set Check Bytes - 20
-$0209: MOVEP    #430000,Y:<<$FFE0   //Set Message Bytes - 67
-$020B: MOVEP    #570000,Y:<<$FFE0   //Set Block Length - 87
-$020D: MOVEP    #2C0000,Y:<<$FFE0   //Set Control Byte
-$020F: BSET     #3,X:<<$FFE4        //End Reset/Initialization sequence
-$0210: MOVE     #000057,N1
-$0212: MOVE     #000C5C,R0
-$0214: JSR      $132                //Clock first message block into AHA4011B
-$0215: MOVE     R5,Y:$02            //Store number of erasures
-$0216: MOVE     #000CB3,R0
-$0218: JSR      $132                //Clock next message block into AHA4011B
-$0219: MOVE     R5,Y:$03
-...
-```
-
-```
-//Error Correction Input Block Subroutine @ $0132
-$0132: MOVE     #00,R5              //Erasure count starts at 0
-$0133: MOVE     X:(R0)+,N3
-$0134: DO       N1,$013C            //Loop executes N1 times, where N1 is the number of bytes in the ECC block
-$0136: MOVE     X:(R3+N3),B
-$0137: MOVE     X:(R0)+,N3
-$0138: JCLR     #15,B1,$013B        //Erasure indicator for current byte of data. Active high
-$013A: MOVE     (R5)+               //Increment erasure counter accordingly
-$013B: MOVE     B1,Y:$FFE0          //Input B1 to AHA4011B
-$013D: RTS
-```
