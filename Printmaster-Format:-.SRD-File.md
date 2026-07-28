@@ -17,7 +17,7 @@ When viewed in a hex editor, a clear frame structure is visible. Frames are 512 
 > Bytes 476-477: Checksum \
 > Bytes 478-480: Reel/Block Number - \
  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;b[478] = (block number >> 8) & 0xFF \
- &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;b[479] = (reel << 2) | ((block number >> 16) & 0x03)     ← high 6 bits = reel, low 2 = counter bits 16-17 \
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;b[479] = (reel number << 2) | ((block number >> 16) & 0x03)     ← high 6 bits = reel, low 2 = counter bits 16-17 \
  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;b[480] = block number & 0xFF \
 > Bytes 481-483: Padding Bytes - `0x00`\
 > Bytes 484-493: `DOLBY SR*D` ASCII\
