@@ -15,12 +15,14 @@ When viewed in a hex editor, a clear frame structure is visible. Frames are 512 
 > Bytes 44-45: Block Type `0xFB0B`\
 > Bytes 46-475: Payload Data \
 > Bytes 476-477: Checksum \
-> Bytes 478-480: Reel/Block Number - ordered middle byte, upper byte, lower byte - (reel_number << 18) | Block Number \
+> Bytes 478-480: Reel/Block Number - \
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;b[478] = (block number >> 8) & 0xFF \
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;b[479] = (reel << 2) | ((block number >> 16) & 0x03)     ← high 6 bits = reel, low 2 = counter bits 16-17 \
+ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;b[480] = block number & 0xFF \
 > Bytes 481-483: Padding Bytes - `0x00`\
 > Bytes 484-493: `DOLBY SR*D` ASCII\
 > Bytes 494-511: Dolby "Double D" Logo, interleaved from its appearance on the film blocks
 
-##
 
 When the "padding" bytes are removed, each printmaster frame contains 471 bytes of data. In the `tonefile.srd` example file, there are 18,750 frames total.\
 Since `.SRD` files contain audio blocks only, and not bogus blocks, the file runs at a rate of 93.75 frames/blocks per second. Not all of the blocks in the file are valid - valid blocks can be determined by a valid reel/block number and the presence of the `0x4499FB0B` word starting at byte 42.
