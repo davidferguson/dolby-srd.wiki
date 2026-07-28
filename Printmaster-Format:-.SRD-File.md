@@ -13,7 +13,7 @@ When viewed in a hex editor, a clear frame structure is visible. Frames are 512 
 > Bytes 10-41: Padding Bytes - `0x00`\
 > Bytes 42-43: Constant `0x4499`\
 > Bytes 44-45: Block Type (Audio=`0xFB0B`)\
-> Bytes 46-475: Payload Data \
+> Bytes 46-475: Audio Payload Data \
 > Bytes 476-477: Checksum \
 > Bytes 478-480: Reel/Block Number - \
  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;b[478] = (block number >> 8) & 0xFF \
