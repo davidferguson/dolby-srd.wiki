@@ -6,10 +6,15 @@ An [example `.SRD` file](davidferguson/dolby-srd/tree/main/files/printmaster/ton
 When viewed in a hex editor, a clear frame structure is visible. Frames are 512 bytes long, and contain the following data:
 
 > Bytes 0-3: Sync Word - `0x372B3869`\
-> Bytes 4-41: Padding Bytes - `0x00`\
+> Bytes 4: Container Type - 0x0B SR-D audio | 0x09 SVA/filler \ 
+> Bytes 5: Container Sub Type - 0x05 SR-D audio | 0x0A SVA/filler \
+> Bytes 6: Region Marker -   0x00 audio | 0xFF filler   \
+> Bytes 7-9: 24-bit BE packet ordinal record stream position b7 = (n >> 16) & 0xFF     b8 = (n >> 8) & 0xFF     b9 = n & 0xFF \
+> Bytes 10-41: Padding Bytes - `0x00`\
 > Bytes 42-45: `0x4499FB0B`\
-> Bytes 46-477: Data which changes from frame to frame\
-> Bytes 478-480: Reel/Block Number - ordered middle byte, upper byte, lower byte\
+> Bytes 46-475: Payload Data \
+> Bytes 476-477: Checksum \
+> Bytes 478-480: Reel/Block Number - ordered middle byte, upper byte, lower byte - (reel_number << 18) | Block Number \
 > Bytes 481-483: Padding Bytes - `0x00`\
 > Bytes 484-493: `DOLBY SR*D` ASCII\
 > Bytes 494-511: Dolby "Double D" Logo, interleaved from its appearance on the film blocks
