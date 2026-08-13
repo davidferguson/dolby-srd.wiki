@@ -1,8 +1,17 @@
 ## Current Status
 
+- The error correction of the [SR•D blocks](./Glossary-of-Terms#srd-block) is known.
+- The Reel and Block number metadata of the [SR•D blocks](./Glossary-of-Terms#srd-block) is known.
+- Software exists to digitise, correct, and extract the metadata of the [SR•D blocks](./Glossary-of-Terms#srd-block).
+
+## Outstanding
+
+- The encoding of the audio data in the SR•D fixel blocks, and in the Printmaster, is not known.
+- The Splice Cache system and encoding is not known.
+- The Dynamic Loader system and encoding is not known.
+
 ## Questions
 - What is the difference between EC9, EC11 and EC14? What new features did it bring? In what ways are they different?
-- What areas of the film are protected by the inner and outer Reed Solomon codes?
 
 ## Repo To Do
 - Complete this [[Current Work/Status]] page
