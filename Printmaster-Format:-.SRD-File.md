@@ -6,9 +6,21 @@ An [example `.SRD` file](davidferguson/dolby-srd/tree/main/files/printmaster/ton
 When viewed in a hex editor, a clear frame structure is visible. Frames are 512 bytes long, and contain the following data:
 
 > Bytes 0-3: Sync Word - `0x372B3869`\
-> Bytes 4: Container Type - 0x0B SR-D audio | 0x09 SVA/filler \
-> Bytes 5: Container Sub Type - 0x05 SR-D audio | 0x0A SVA/filler \
-> Bytes 6: Region Marker -   0x00 audio | 0xFF filler   \
+> Bytes 4-6: Container Type -  
+># SR-D / SVA block class IDs (b4 b5 b6)
+| family  | era    | class               | b4 b5 b6 |
+| ------- | ------ | ------------------- | -------- |
+| SR-D    | early  | audio               | 09 0a ff |
+| SR-D    | early  | audio               | 09 07 ff |
+| SR-D    | early  | filler              | 00 00 00 |
+| SR-D    | modern | audio               | 0b 05 00 |
+| SR-D    | modern | filler              | 09 0a ff |
+| SVA     | early  | audio               | 09 0a ff |
+| SVA     | early  | filler              | 00 00 00 |
+| SVA     | modern | audio               | 09 0a 00 |
+| SVA     | modern | filler              | 09 0a ff |
+| dyn.ldr | both   | loader              | 00 00 00 |
+
 > Bytes 7-9: 24-bit BE packet ordinal record stream position b7 = (n >> 16) & 0xFF     b8 = (n >> 8) & 0xFF     b9 = n & 0xFF \
 > Bytes 10-41: Padding Bytes - `0x00`\
 > Bytes 42-43: Constant `0x4499`\
